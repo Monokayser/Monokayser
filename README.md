@@ -1,57 +1,58 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" width="100%" alt="S. M. Monowar Kayser, Visualizer and Lecturer in Multimedia and Creative Technology at Daffodil International University">
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg"><img src=".github/assets/banner-light.svg" width="100%" alt="S. M. Monowar Kayser, Visualizer and Lecturer in Multimedia and Creative Technology at Daffodil International University"></picture>
 </p>
 
-I teach at the Department of Multimedia and Creative Technology (MCT), Daffodil International University, and I'm studying for an M.Sc. in Computer Science and Engineering. I build data dashboards, AI assistants and design tools, mostly for problems I meet in class and in the studio.
-
-<p>
-  <a href="https://www.linkedin.com/in/s-m-monowar-kayser-852650234/"><img src="https://img.shields.io/badge/LinkedIn-S._M._Monowar_Kayser-257de0?style=flat-square" alt="LinkedIn"></a>
+<p align="center">
+  I build data dashboards, AI assistants and design tools, mostly for problems I meet in class and in the studio.<br>
+  I'm also studying for an M.Sc. in Computer Science and Engineering.
 </p>
 
-## Nova
-
-[**Nova**](https://github.com/Monokayser/nova-voice-assistant) is a voice assistant for Android that understands English and Bangla and keeps working offline. No account, no adverts, no analytics.
-
-<a href="https://github.com/Monokayser/nova-voice-assistant"><img src="https://raw.githubusercontent.com/Monokayser/nova-voice-assistant/main/docs/images/overview.png" width="100%" alt="Nova's screens: home, listening, an answer and settings"></a>
-
-[Download](https://monokayser.github.io/nova-voice-assistant/) · [Code](https://github.com/Monokayser/nova-voice-assistant)
+<p align="center">
+  <a href="https://www.linkedin.com/in/s-m-monowar-kayser-852650234/"><b>LinkedIn</b></a>
+</p>
 
 ## Selected work
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="https://github.com/Monokayser/ai-ecommerce-analytics"><img src="https://raw.githubusercontent.com/Monokayser/ai-ecommerce-analytics/main/.github/assets/banner.svg" alt="ai-ecommerce-analytics"></a><br>Ask sales data a question in plain language and get a checked query, a chart and a report.<br><a href="https://beah4wbufhqjqgzanubteb.streamlit.app/">Live app</a> · <a href="https://github.com/Monokayser/ai-ecommerce-analytics">Code</a></td>
-    <td width="50%" valign="top"><a href="https://github.com/Monokayser/perspective-dieline-generator"><img src="https://raw.githubusercontent.com/Monokayser/perspective-dieline-generator/main/.github/assets/banner.svg" alt="perspective-dieline-generator"></a><br>Turn a photo of a package into an editable 1:1 vector dieline, on the web or Windows.<br><a href="https://monokayser.github.io/perspective-dieline-generator/">Web app</a> · <a href="https://github.com/Monokayser/perspective-dieline-generator">Code</a></td>
+    <td width="33%" align="center" valign="top"><br><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/nova-dark.svg"><img src=".github/assets/icons/nova-light.svg" width="44" alt=""></picture><br><br><a href="https://github.com/Monokayser/nova-voice-assistant"><b>Nova</b></a><br><sub>Android voice assistant in English and Bangla that works offline</sub><br><br><sub><a href="https://monokayser.github.io/nova-voice-assistant/">Download</a> · <a href="https://github.com/Monokayser/nova-voice-assistant">Code</a></sub><br><br></td>
+    <td width="33%" align="center" valign="top"><br><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/ecommerce-dark.svg"><img src=".github/assets/icons/ecommerce-light.svg" width="44" alt=""></picture><br><br><a href="https://github.com/Monokayser/ai-ecommerce-analytics"><b>AI E-Commerce Analytics</b></a><br><sub>Ask sales data a question, get a checked query and a chart</sub><br><br><sub><a href="https://beah4wbufhqjqgzanubteb.streamlit.app/">Live app</a> · <a href="https://github.com/Monokayser/ai-ecommerce-analytics">Code</a></sub><br><br></td>
+    <td width="33%" align="center" valign="top"><br><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/dieline-dark.svg"><img src=".github/assets/icons/dieline-light.svg" width="44" alt=""></picture><br><br><a href="https://github.com/Monokayser/perspective-dieline-generator"><b>Perspective Dieline</b></a><br><sub>Turn a package photo into an editable 1:1 vector dieline</sub><br><br><sub><a href="https://monokayser.github.io/perspective-dieline-generator/">Web app</a> · <a href="https://github.com/Monokayser/perspective-dieline-generator">Code</a></sub><br><br></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://github.com/Monokayser/bangladesh-education-dashboard"><img src="https://raw.githubusercontent.com/Monokayser/bangladesh-education-dashboard/main/.github/assets/banner.svg" alt="bangladesh-education-dashboard"></a><br>Explore 36,160 schools, colleges, madrasas and universities in 64 districts.<br><a href="https://bd-edu-institutes-explorer-6565.netlify.app">Preview</a> · <a href="https://github.com/Monokayser/bangladesh-education-dashboard">Code</a></td>
-    <td width="50%" valign="top"><a href="https://github.com/Monokayser/facebook-engagement-network-visualization"><img src="https://raw.githubusercontent.com/Monokayser/facebook-engagement-network-visualization/main/.github/assets/banner.svg" alt="facebook-engagement-network-visualization"></a><br>7,050 posts and seven graph exercises, reproducible from one command.<br><a href="https://monokayser.github.io/facebook-engagement-network-visualization/">Website</a> · <a href="https://github.com/Monokayser/facebook-engagement-network-visualization">Code</a></td>
+    <td width="33%" align="center" valign="top"><br><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/education-dark.svg"><img src=".github/assets/icons/education-light.svg" width="44" alt=""></picture><br><br><a href="https://github.com/Monokayser/bangladesh-education-dashboard"><b>Bangladesh Education</b></a><br><sub>Explore 36,160 institutes in 64 districts</sub><br><br><sub><a href="https://bd-edu-institutes-explorer-6565.netlify.app">Preview</a> · <a href="https://github.com/Monokayser/bangladesh-education-dashboard">Code</a></sub><br><br></td>
+    <td width="33%" align="center" valign="top"><br><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/network-dark.svg"><img src=".github/assets/icons/network-light.svg" width="44" alt=""></picture><br><br><a href="https://github.com/Monokayser/facebook-engagement-network-visualization"><b>Facebook Engagement</b></a><br><sub>7,050 posts and seven network graph exercises</sub><br><br><sub><a href="https://monokayser.github.io/facebook-engagement-network-visualization/">Website</a> · <a href="https://github.com/Monokayser/facebook-engagement-network-visualization">Code</a></sub><br><br></td>
+    <td width="33%" align="center" valign="top"><br><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/humscribe-dark.svg"><img src=".github/assets/icons/humscribe-light.svg" width="44" alt=""></picture><br><br><a href="https://github.com/Monokayser/HumScribe"><b>HumScribe</b></a><br><sub>Hum, sing or drum, and get editable MIDI</sub><br><br><sub><a href="https://github.com/Monokayser/HumScribe/releases/latest">Download</a> · <a href="https://github.com/Monokayser/HumScribe">Code</a></sub><br><br></td>
   </tr>
 </table>
 
-## All projects
+## Private apps
 
-| Project | What it is | Built with |
-|---|---|---|
-| **Data visualization** | | |
-| [bangladesh-education-dashboard](https://github.com/Monokayser/bangladesh-education-dashboard) | Dashboard of educational institutes in Bangladesh | Streamlit, Plotly |
-| [facebook-engagement-network-visualization](https://github.com/Monokayser/facebook-engagement-network-visualization) | Engagement analysis and network graphs | Python, NetworkX |
-| [PowerBI-Electronics-Retail-Analytics](https://github.com/Monokayser/PowerBI-Electronics-Retail-Analytics) | Retail sales model with 63 DAX measures | Power BI, Python |
-| [University-PowerBI-Analytics](https://github.com/Monokayser/University-PowerBI-Analytics) | Academic analytics for a synthetic university | Power BI, Chart.js |
-| **AI and assistants** | | |
-| [nova-voice-assistant](https://github.com/Monokayser/nova-voice-assistant) | Offline voice assistant in English and Bangla | Kotlin, Vosk |
-| [ai-ecommerce-analytics](https://github.com/Monokayser/ai-ecommerce-analytics) | Plain-language analytics for sales data | Streamlit, DuckDB, Gemini |
-| [diu-assistant](https://github.com/Monokayser/diu-assistant) | Answers about Daffodil International University | React, Python, Gemini |
-| [freedive-android11](https://github.com/Monokayser/freedive-android11) | Android 11 version of [Freedive](https://github.com/LarryWg/freedive) by Larry Wang | Kotlin |
-| **Tools and design** | | |
-| [perspective-dieline-generator](https://github.com/Monokayser/perspective-dieline-generator) | Package photo to editable dieline | TypeScript, Tauri |
-| [task-management-system](https://github.com/Monokayser/task-management-system) | Team Kanban board, a group project | Spring Boot, React |
-| [ui-ux-design-skills](https://github.com/Monokayser/ui-ux-design-skills) | 22 design skills for Claude Code, collected from their original authors | Markdown, Python |
+The code for these is private. Formly and MCT Exam are online.
+
+| | App | What it does | Type |
+|:-:|---|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/formly-dark.svg"><img src=".github/assets/icons/formly-light.svg" width="24" alt=""></picture> | [Formly](https://formly-forms.vercel.app) | Form builder in two languages, with charts and reports | Web app |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/mct-exam-dark.svg"><img src=".github/assets/icons/mct-exam-light.svg" width="24" alt=""></picture> | [MCT Exam](https://mct-exam.vercel.app) | Exam routines, duties and seat plans for my department | Web app |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/voting-dark.svg"><img src=".github/assets/icons/voting-light.svg" width="24" alt=""></picture> | Voting System | Classroom voting for video research studies | Web app |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/thesisdesk-dark.svg"><img src=".github/assets/icons/thesisdesk-light.svg" width="24" alt=""></picture> | Thesisdesk | Cited answers from papers, and help with writing them | Web app |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/examwatch-dark.svg"><img src=".github/assets/icons/examwatch-light.svg" width="24" alt=""></picture> | ExamWatch | Screen monitoring for computer-lab exams | Windows app |
+
+## More projects
+
+| | Project | What it is | Built with |
+|:-:|---|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/diu-dark.svg"><img src=".github/assets/icons/diu-light.svg" width="24" alt=""></picture> | [diu-assistant](https://github.com/Monokayser/diu-assistant) | Answers questions about Daffodil International University | Python |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/retail-dark.svg"><img src=".github/assets/icons/retail-light.svg" width="24" alt=""></picture> | [PowerBI-Electronics-Retail-Analytics](https://github.com/Monokayser/PowerBI-Electronics-Retail-Analytics) | Retail sales model with 63 DAX measures | Power BI |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/university-dark.svg"><img src=".github/assets/icons/university-light.svg" width="24" alt=""></picture> | [University-PowerBI-Analytics](https://github.com/Monokayser/University-PowerBI-Analytics) | Academic analytics for a synthetic university | Power BI |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/tasks-dark.svg"><img src=".github/assets/icons/tasks-light.svg" width="24" alt=""></picture> | [task-management-system](https://github.com/Monokayser/task-management-system) | Team Kanban board, a group project | Spring Boot, React |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/skills-dark.svg"><img src=".github/assets/icons/skills-light.svg" width="24" alt=""></picture> | [ui-ux-design-skills](https://github.com/Monokayser/ui-ux-design-skills) | 22 design skills for Claude Code, by their original authors | Markdown, Python |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/icons/freedive-dark.svg"><img src=".github/assets/icons/freedive-light.svg" width="24" alt=""></picture> | [freedive-android11](https://github.com/Monokayser/freedive-android11) | Android 11 version of [Freedive](https://github.com/LarryWg/freedive) by Larry Wang | Kotlin |
 
 ## In numbers
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/chart-languages-dark.svg"><img src=".github/assets/chart-languages-light.svg" width="49%" alt="Code in my public projects: Python 1,773 KB, Kotlin 504 KB, TypeScript 371 KB, JavaScript 220 KB"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/chart-languages-dark.svg"><img src=".github/assets/chart-languages-light.svg" width="49%" alt="Code in my public projects: Python 1,832 KB, C++ 1,297 KB, Kotlin 504 KB, TypeScript 371 KB"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/chart-records-dark.svg"><img src=".github/assets/chart-records-light.svg" width="49%" alt="Main records in each project: education 36,160, university 12,500, Facebook 7,050, retail 6,448"></picture>
 </p>
 
@@ -59,16 +60,17 @@ I teach at the Department of Multimedia and Creative Technology (MCT), Daffodil 
 
 ## Tools I use
 
-<p>
-  <img src="https://img.shields.io/badge/Python-1f2937?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Kotlin-1f2937?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/TypeScript-1f2937?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/React-1f2937?style=flat-square&logo=react&logoColor=white" alt="React">
-  <img src="https://img.shields.io/badge/Streamlit-1f2937?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/Plotly-1f2937?style=flat-square&logo=plotly&logoColor=white" alt="Plotly">
-  <img src="https://img.shields.io/badge/Power_BI-1f2937?style=flat-square" alt="Power BI">
-  <img src="https://img.shields.io/badge/DuckDB-1f2937?style=flat-square&logo=duckdb&logoColor=white" alt="DuckDB">
-  <img src="https://img.shields.io/badge/Jetpack_Compose-1f2937?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/Tauri-1f2937?style=flat-square&logo=tauri&logoColor=white" alt="Tauri">
-  <img src="https://img.shields.io/badge/Docker-1f2937?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-1f2937?style=flat-square&labelColor=1f2937&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/C%2B%2B-1f2937?style=flat-square&labelColor=1f2937&logo=cplusplus&logoColor=white" alt="C++">
+  <img src="https://img.shields.io/badge/Kotlin-1f2937?style=flat-square&labelColor=1f2937&logo=kotlin&logoColor=white" alt="Kotlin">
+  <img src="https://img.shields.io/badge/TypeScript-1f2937?style=flat-square&labelColor=1f2937&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/React-1f2937?style=flat-square&labelColor=1f2937&logo=react&logoColor=white" alt="React">
+  <img src="https://img.shields.io/badge/Streamlit-1f2937?style=flat-square&labelColor=1f2937&logo=streamlit&logoColor=white" alt="Streamlit"><br>
+  <img src="https://img.shields.io/badge/Plotly-1f2937?style=flat-square&labelColor=1f2937&logo=plotly&logoColor=white" alt="Plotly">
+  <img src="https://img.shields.io/badge/Power_BI-1f2937?style=flat-square&labelColor=1f2937" alt="Power BI">
+  <img src="https://img.shields.io/badge/DuckDB-1f2937?style=flat-square&labelColor=1f2937&logo=duckdb&logoColor=white" alt="DuckDB">
+  <img src="https://img.shields.io/badge/Jetpack_Compose-1f2937?style=flat-square&labelColor=1f2937&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Tauri-1f2937?style=flat-square&labelColor=1f2937&logo=tauri&logoColor=white" alt="Tauri">
+  <img src="https://img.shields.io/badge/Docker-1f2937?style=flat-square&labelColor=1f2937&logo=docker&logoColor=white" alt="Docker">
 </p>
