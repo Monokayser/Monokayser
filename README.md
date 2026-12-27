@@ -4,8 +4,7 @@
 
 <p align="center">
   My work spans data visualization, applied artificial intelligence and design technology,<br>
-  with a focus on practical problems in teaching and creative production.<br>
-  I am currently pursuing an M.Sc. in Computer Science and Engineering.
+  with a focus on practical problems in teaching and creative production.
 </p>
 
 <p align="center">
