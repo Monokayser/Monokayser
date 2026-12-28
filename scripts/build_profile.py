@@ -9,6 +9,7 @@ Lettering is Google Sans (SIL Open Font License 1.1) from nova-voice-assistant,
 drawn as outlines because README images cannot load fonts.
 """
 import base64
+import hashlib
 import io
 import math
 import random
@@ -16,6 +17,7 @@ import re
 from html import escape
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -114,64 +116,91 @@ def icons():
 
 
 # ---------------------------------------------------------------- cover
-# The icons start as a loose pile and sort themselves into a chart of all 17 projects by subject.
+# One line of words over one row of icons, both running the full width. The icons start mixed up
+# and sort themselves by subject.
 
-SUBJECTS = [
-    ("Data", ("ecommerce", "education", "network", "retail", "university")),
-    ("Teaching", ("mct", "examwatch", "voting", "diu")),
-    ("Voice", ("nova", "humscribe", "freedive")),
-    ("Work", ("formly", "thesisdesk", "tasks")),
-    ("Design", ("dieline", "skills")),
-]
-HEADLINE = ("Making data,", "sound and form", "visible.")
+SUBJECTS = {
+    "Data": ("ecommerce", "education", "network", "retail", "university"),
+    "Teaching": ("mct", "examwatch", "voting", "diu"),
+    "Voice": ("nova", "humscribe", "freedive"),
+    "Work": ("formly", "thesisdesk", "tasks"),
+    "Design": ("dieline", "skills"),
+}
+HEADLINE = "Making data, sound and form visible."
 
 
-def chart(art, x, right, top, size, gap, label, mode):
+def fitted(lines, width, top, leading, ink):
+    """Lettering sized so the longest line runs edge to edge. Returns the drawing and its last baseline."""
+    def extent(t, size):
+        pen = BoundsPen(BOLD.glyphs)
+        BOLD.glyphs[BOLD.cmap[ord(t[0])]].draw(pen)
+        left = pen.bounds[0] * size / BOLD.upm
+        last = BOLD.cmap[ord(t[-1])]
+        pen = BoundsPen(BOLD.glyphs)
+        BOLD.glyphs[last].draw(pen)
+        right = (BOLD.adv[last][0] - pen.bounds[2]) * size / BOLD.upm
+        return left, BOLD.width(t, size, -.025) - left - right
+    size = min(width / extent(t, 1)[1] for t in lines)
+    base = [top + size * .7 + i * size * leading for i in range(len(lines))]
+    return "".join(BOLD.draw(t, -extent(t, size)[0], y, size, ink, -.025) for t, y in zip(lines, base)), base[-1]
+
+
+def icon_rows(art, rows, width, top, size, gap, label, pitch, mode):
+    """Rows of icons grouped by subject; the space between groups is whatever makes the row fill the width."""
     ink = INK if mode == "light" else "#f4f1f8"
     ring = "#ffffff38" if mode == "dark" else "#1c13261f"
-    widest = max(len(n) for _, n in SUBJECTS)
-    x0 = right - widest * size - (widest - 1) * gap
-    rng = random.Random(64)
-    cols, rows = 6, 3
-    pile = [(x + (right - x - size) * c / (cols - 1), top + (5 * size + 4 * gap - size) * (.08 + .84 * r / (rows - 1))) for r in range(rows) for c in range(cols)]
-    rng.shuffle(pile)
-    body, css, i = "", "", 0
-    for r, (name, items) in enumerate(SUBJECTS):
-        y = top + r * (size + gap)
-        body += f'<g class="n">{BODY.draw(name, x, y + size / 2 + label * .35, label, ink)}</g>'
-        for c, key in enumerate(items):
-            inner, box = art[key]
-            tx = x0 + c * (size + gap)
-            px, py = pile[i]
-            dx, dy = px - tx + rng.uniform(-9, 9), py - y + rng.uniform(-9, 9)
-            css += f"#i{i}{{--m:translate({dx:.0f}px,{dy:.0f}px) rotate({rng.uniform(-16, 16):.0f}deg);animation-delay:{.7 + i * .035:.2f}s}}"
-            body += (f'<g transform="translate({tx} {y})"><g id="i{i}" class="i"><g clip-path="url(#k)"><svg width="{size}" height="{size}" viewBox="{box}">{inner}</svg></g>'
-                     f'<rect x=".5" y=".5" width="{size - 1}" height="{size - 1}" rx="{size * .235:.1f}" fill="none" stroke="{ring}"/></g></g>')
-            i += 1
-    css = ("@media (prefers-reduced-motion:no-preference){.i{transform-box:fill-box;transform-origin:center;animation:s 1.1s cubic-bezier(.16,1,.3,1) both}"
+    spots, body = [], ""
+    for r, names in enumerate(rows):
+        n = sum(len(SUBJECTS[k]) for k in names)
+        between = (width - n * size - (n - len(names)) * gap) / (len(names) - 1)
+        x, y = 0, top + r * pitch
+        for k in names:
+            body += f'<g class="n">{BODY.draw(k, x, y, label, ink)}</g>'
+            for key in SUBJECTS[k]:
+                spots.append((key, x, y + label * .75))
+                x += size + gap
+            x += between - gap
+    rng = random.Random(7)
+    css = ""
+    order = []
+    for r in range(len(rows)):   # icons are mixed up within their own row
+        row = [i for i, q in enumerate(spots) if q[2] == top + r * pitch + label * .75]
+        order += rng.sample(row, len(row))
+    for i, (key, x, y) in enumerate(spots):
+        inner, box = art[key]
+        dx, dy = spots[order[i]][1] - x, rng.uniform(-.16, .16) * size
+        css += f"#i{i}{{--m:translate({dx:.0f}px,{dy:.0f}px) rotate({rng.uniform(-14, 14):.0f}deg);animation-delay:{.7 + i * .035:.2f}s}}"
+        body += (f'<g transform="translate({x:.1f} {y:.1f})"><g id="i{i}" class="i"><g clip-path="url(#k)"><svg width="{size}" height="{size}" viewBox="{box}">{inner}</svg></g>'
+                 f'<rect x=".5" y=".5" width="{size - 1}" height="{size - 1}" rx="{size * .235:.1f}" fill="none" stroke="{ring}"/></g></g>')
+    css = ("@media (prefers-reduced-motion:no-preference){.i{transform-box:fill-box;transform-origin:center;animation:s 1.2s cubic-bezier(.16,1,.3,1) both}"
            ".n{animation:n .5s ease-out 1.7s both}@keyframes s{from{transform:var(--m)}}@keyframes n{from{opacity:0}}" + css + "}")
-    clip = f'<clipPath id="k"><rect width="{size}" height="{size}" rx="{size * .235:.1f}"/></clipPath>'
-    return css, clip + body
+    return css, f'<clipPath id="k"><rect width="{size}" height="{size}" rx="{size * .235:.1f}"/></clipPath>' + body
 
 
 def cover():
     art = icons()
-    label = " ".join(HEADLINE) + " 17 projects: " + "; ".join(f"{n} {len(k)}" for n, k in SUBJECTS)
+    label = HEADLINE + " 17 projects: " + ", ".join(f"{n} {len(k)}" for n, k in SUBJECTS.items())
     for mode, ink in (("light", INK), ("dark", "#f4f1f8")):
-        # Desktop: capitals line up with the first row of icons, the last baseline with the last row,
-        # and the labels start where the right-hand column of tiles starts.
-        css, body = chart(art, 773, 1280, 2, 56, 8, 25, mode)
-        words = "".join(BOLD.draw(t, -5, 76 + 119 * i, 104, ink, -.025) for i, t in enumerate(HEADLINE))
-        save(f"cover-{mode}.svg", 1280, 342, label, words + body, css)
-        css, body = chart(art, 0, 640, 286, 74, 11, 34, mode)
-        words = "".join(BOLD.draw(t, -4, 64 + 90 * i, 88, ink, -.025) for i, t in enumerate(HEADLINE))
-        save(f"cover-{mode}-phone.svg", 640, 722, label, words + body, css)
+        words, base = fitted((HEADLINE,), 1280, 6, 1, ink)
+        css, body = icon_rows(art, (tuple(SUBJECTS),), 1280, base + 72, 61, 9, 23, 0, mode)
+        save(f"cover-{mode}.svg", 1280, round(base + 72 + 17 + 61 + 24), label, words + body, css)
+        words, base = fitted(("Making data, sound", "and form visible."), 640, 4, 1.08, ink)
+        css, body = icon_rows(art, (("Data", "Teaching"), ("Voice", "Work", "Design")), 640, base + 78, 62, 8, 30, 132, mode)
+        save(f"cover-{mode}-phone.svg", 640, round(base + 78 + 132 + 23 + 62 + 22), label, words + body, css)
+
+
+def stamp():
+    """Put a fingerprint of each picture in its README link, so GitHub never shows a cached older one."""
+    def link(m):
+        return f"{m[1]}?v={hashlib.sha1((PROFILE / m[1]).read_bytes()).hexdigest()[:8]}"
+    page = PROFILE / "README.md"
+    page.write_text(re.sub(r"(\.github/assets/[\w-]+\.svg)(\?v=\w+)?", link, page.read_text("utf-8")), encoding="utf-8", newline="\n")
 
 
 # ---------------------------------------------------------------- tiles, drawn from each project
 
-def rrect(x, y, w, h, r, fill):
-    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}"/>'
+def rrect(x, y, w, h, r, fill, extra=""):
+    return f'<rect {extra}x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}"/>'
 
 
 def art_dieline():
@@ -181,8 +210,8 @@ def art_dieline():
     cut = (f"M{x} {y}V{y - 34}q0-10 10-10h{a - 20}q10 0 10 10V{y}l5-22h{b - 10}l5 22H{x3}l5-22h{b - 10}l5 22V{y + h}l-5 22h-{b - 10}l-5-22"
            f"v34q0 10-10 10h-{a - 20}q-10 0-10-10v-34l-5 22h-{b - 10}l-5-22H{x}l-12-10V{y + 10}z")
     fold = f"M{x} {y}V{y + h}M{x1} {y}V{y + h}M{x2} {y}V{y + h}M{x3} {y}V{y + h}M{x} {y}H{x1}M{x1} {y}H{x2}M{x3} {y}H{x4}M{x1} {y + h}H{x4}"
-    return (f'<path d="{cut}" fill="#ffd9c7" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-            f'<path d="{fold}" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="7 5"/>')
+    return (f'<path class="cut" pathLength="1" d="{cut}" fill="#ffd9c7" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path class="fold" d="{fold}" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="7 5"/>')
 
 
 def art_melody():
@@ -190,20 +219,25 @@ def art_melody():
     notes = [(0, 3, 2), (2, 5, 1), (3, 6, 3), (6, 4, 1), (7, 5, 2), (9, 2, 2), (11, 3, 1)]
     step, row, x0, base = 28, 34, 344, 286
     y = lambda p: base - p * row
-    roll = "".join(rrect(x0 + s * step, y(p) - 12, d * step - 5, 24, 6, INK) for s, p, d in notes)
     pts = [(x0 + (s + d / 2) * step - 2, y(p) + (-5 if i % 2 else 5)) for i, (s, p, d) in enumerate(notes)]
     pts = [(x0 - 16, y(2.4))] + pts + [(x0 + 12 * step + 8, y(3.6))]
+    far = [0]
+    for a, b in zip(pts, pts[1:]):
+        far.append(far[-1] + math.dist(a, b))
+    roll = "".join(rrect(x0 + s * step, y(p) - 12, d * step - 5, 24, 6, INK, f'class="note" style="animation-delay:{.5 + 2.6 * far[i + 1] / far[-1]:.2f}s" ')
+                   for i, (s, p, d) in enumerate(notes))
     d = f"M{pts[0][0]:.0f} {pts[0][1]:.0f}"
     for (ax, ay), (bx, by) in zip(pts, pts[1:]):
         m = (ax + bx) / 2
         d += f"C{m:.0f} {ay:.0f} {m:.0f} {by:.0f} {bx:.0f} {by:.0f}"
-    return roll + f'<path d="{d}" fill="none" stroke="#e2432a" stroke-width="5" stroke-linecap="round"/>'
+    return roll + f'<path class="hum" pathLength="1" d="{d}" fill="none" stroke="#e2432a" stroke-width="5" stroke-linecap="round"/>'
 
 
 def art_voice():
     n = 27
     level = lambda i: 16 + 176 * math.exp(-((i - 13) / 6.2) ** 2) * (.6 + .4 * math.cos((i - 13) * 1.9))
-    return "".join(rrect(371 + i * 11.88, 150 - level(i) / 2, 7, level(i), 3.5, YELLOW if i == 13 else "#8b9bf5") for i in range(n))
+    return "".join(rrect(371 + i * 11.88, 150 - level(i) / 2, 7, level(i), 3.5, YELLOW if i == 13 else "#8b9bf5",
+                         f'class="bar" style="animation-delay:{.6 + abs(i - 13) * .05:.2f}s" ') for i in range(n))
 
 
 def art_answers():
@@ -229,6 +263,17 @@ def art_phone():
             + rrect(280, 80, 68, 14, 7, "#bcd9ee") + rrect(280, 104, 46, 14, 7, "#bcd9ee") + rrect(280, 204, 68, 26, 13, COBALT)
             + f'<path d="M306 140l37 15-16 6-7 16z" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
 
+
+# Motion only where it shows what the product does. Each plays on load, then rests on the finished drawing.
+MOTION = {
+    "nova": ".bar{transform-box:fill-box;transform-origin:center;animation:say 1.7s ease-in-out 3}"
+            "@keyframes say{20%{transform:scaleY(.4)}45%{transform:scaleY(1.12)}70%{transform:scaleY(.6)}}",
+    "humscribe": ".hum{animation:draw 2.6s linear .5s both}.note{transform-box:fill-box;transform-origin:center;animation:land .35s cubic-bezier(.16,1,.3,1) both}"
+                 "@keyframes land{from{opacity:0;transform:scale(.6)}}",
+    "dieline": ".cut{animation:draw 2s cubic-bezier(.4,0,.2,1) .4s both,fill .5s ease-out 2.2s both}.fold{animation:show .5s ease-out 2.5s both}"
+               "@keyframes fill{from{fill-opacity:0}}@keyframes show{from{opacity:0}}",
+}
+DRAW = "@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}"
 
 WIDE, NARROW, THIRD = 720, 480, 400
 SKY = "#9fd2f5"
@@ -257,10 +302,12 @@ def tiles():
         small = "".join(BOLD.draw(s, 28, 78 + size * 1.02 * i, size, ink, -.02) for i, s in enumerate(title))
         body = (f'<g transform="translate({shift:.2f} 0)"><clipPath id="c"><rect width="{w:.2f}" height="300" rx="14"/></clipPath><g clip-path="url(#c)">{rrect(0, 0, w, 300, 0, ground)}'
                 f'<g class="a">{art()}</g><g class="l">{big}</g><g class="s">{small}</g></g></g>')
-        save(f"tile-{name}.svg", full, 300 + gap, " ".join(title) + ": " + " ".join(line_), body,
+        motion = f"@media (prefers-reduced-motion:no-preference){{{DRAW}{MOTION[name]}}}" if name in MOTION else ""
+        save(f"tile-{name}.svg", full, 300 + gap, " ".join(title) + ": " + " ".join(line_), body, motion +
              ".s{display:none}@media (max-width:%dpx){.s{display:block}.l{display:none}.a{transform:translate(%dpx,%.0fpx) scale(%.2f)}}" % (full / 2.4, (w - 8) * (1 - k), 300 * (1 - k), k))
 
 
 if __name__ == "__main__":
     cover()
     tiles()
+    stamp()
