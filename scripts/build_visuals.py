@@ -225,24 +225,6 @@ def main():
     put(repo("task-management-system"), "Task Management System", "tasks")
     put(repo("examwatch-old"), "ExamWatch", "examwatch")
 
-    # Profile: name, role and a quiet row of project icons, all centred.
-    row = ["education", "network", "nova", "ecommerce", "diu", "dieline", "tasks", "humscribe"]
-    for mode, t in THEMES.items():
-        b = rect(0, 0, 1280, 340, t["card"], 20) + text(640, 118, "S. M. Monowar Kayser", 56, t["ink"], 650, "middle")
-        b += text(640, 164, "Visualizer and Lecturer", 25, t["ink"], 400, "middle")
-        b += text(640, 198, "Multimedia and Creative Technology, Daffodil International University", 20, t["sub"], 400, "middle")
-        b += "".join(icon(n, 640 - (len(row) * 80 - 44) / 2 + i * 80, 252, 36, t) for i, n in enumerate(row))
-        save(PROFILE, f"banner-{mode}.svg", svg(1280, 340, "S. M. Monowar Kayser, Visualizer and Lecturer, Multimedia and Creative Technology, Daffodil International University", b))
-        for n in ICONS:
-            save(PROFILE, f"icons/{n}-{mode}.svg", svg(48, 48, n, icon(n, 0, 0, 48, t)))
-    (PROFILE / ".github/assets/banner.svg").unlink(missing_ok=True)
-    chart(PROFILE, "chart-records", hbar("The data behind the dashboards", "Main records in each project", [
-        ("Education", d["edu"]["all_rows"]), ("University", 12500), ("Facebook", d["fb"]["rows"]), ("Retail", 6448)], left=120))
-    # GitHub language statistics, 28 December 2026, public repositories. Leaves out HTML and notebooks
-    # (mostly generated files) and the two repositories built on other people's code.
-    chart(PROFILE, "chart-languages", hbar("Mostly Python and C++", "Code in my public projects, KB", [
-        ("Python", 1832), ("C++", 1297), ("Kotlin", 504), ("TypeScript", 371)], left=120, lead=2))
-
 
 if __name__ == "__main__":
     main()
