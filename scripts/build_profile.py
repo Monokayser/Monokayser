@@ -198,6 +198,7 @@ def stamp():
 
 
 # ---------------------------------------------------------------- tiles, drawn from each project
+# Every drawing runs from y = 28 to y = 272 and stops 28 short of the right edge.
 
 def rrect(x, y, w, h, r, fill, extra=""):
     return f'<rect {extra}x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}"/>'
@@ -205,7 +206,7 @@ def rrect(x, y, w, h, r, fill, extra=""):
 
 def art_dieline():
     """A tuck-end carton laid flat: solid cuts, dashed folds."""
-    x, y, a, b, h = 259, 122, 62, 32, 104
+    x, y, a, b, h = 270, 73.5, 58, 30, 153
     x1, x2, x3, x4 = x + a, x + a + b, x + 2 * a + b, x + 2 * (a + b)
     cut = (f"M{x} {y}V{y - 34}q0-10 10-10h{a - 20}q10 0 10 10V{y}l5-22h{b - 10}l5 22H{x3}l5-22h{b - 10}l5 22V{y + h}l-5 22h-{b - 10}l-5-22"
            f"v34q0 10-10 10h-{a - 20}q-10 0-10-10v-34l-5 22h-{b - 10}l-5-22H{x}l-12-10V{y + 10}z")
@@ -217,7 +218,7 @@ def art_dieline():
 def art_melody():
     """A hummed pitch line, snapped to notes on a piano roll."""
     notes = [(0, 3, 2), (2, 5, 1), (3, 6, 3), (6, 4, 1), (7, 5, 2), (9, 2, 2), (11, 3, 1)]
-    step, row, x0, base = 28, 34, 344, 286
+    step, row, x0, base = 28, 55, 344, 370
     y = lambda p: base - p * row
     pts = [(x0 + (s + d / 2) * step - 2, y(p) + (-5 if i % 2 else 5)) for i, (s, p, d) in enumerate(notes)]
     pts = [(x0 - 16, y(2.4))] + pts + [(x0 + 12 * step + 8, y(3.6))]
@@ -235,33 +236,34 @@ def art_melody():
 
 def art_voice():
     n = 27
-    level = lambda i: 16 + 176 * math.exp(-((i - 13) / 6.2) ** 2) * (.6 + .4 * math.cos((i - 13) * 1.9))
+    level = lambda i: 16 + 228 * math.exp(-((i - 13) / 6.2) ** 2) * (.6 + .4 * math.cos((i - 13) * 1.9))
     return "".join(rrect(371 + i * 11.88, 150 - level(i) / 2, 7, level(i), 3.5, YELLOW if i == 13 else "#8b9bf5",
                          f'class="bar" style="animation-delay:{.6 + abs(i - 13) * .05:.2f}s" ') for i in range(n))
 
 
 def art_answers():
     """A question's results, the way Formly shows them."""
-    return "".join(rrect(247, 66 + i * 48, 200, 24, 12, "#2f8d71") + rrect(247, 66 + i * 48, w, 24, 12, YELLOW if i == 0 else "#a9e3cf")
-                   for i, w in enumerate((168, 120, 74, 44)))
+    return "".join(rrect(247, 28 + i * 54, 200, 28, 14, "#2f8d71") + rrect(247, 28 + i * 54, w, 28, 14, YELLOW if i == 0 else "#a9e3cf")
+                   for i, w in enumerate((168, 132, 96, 66, 40)))
 
 
 def art_seats():
     """An exam hall seen from above, two groups seated alternately."""
-    return "".join(rrect(245 + c * 32, 58 + r * 32, 24, 24, 6, INK if (r + c) % 2 else "#c2185b") for r in range(6) for c in range(4))
+    return "".join(rrect(246.7 + c * 31.43, 28 + r * 31.43, 24, 24, 6, INK if (r + c) % 2 else "#c2185b") for r in range(8) for c in range(4))
 
 
 def art_vote():
-    """The app's own tick and line, drawn large."""
-    return (f'<path d="M254 134l36 36 68-76" fill="none" stroke="{WHITE}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<path d="M254 214h104" stroke="{ORANGE}" stroke-width="20" stroke-linecap="round"/>')
+    """A ballot carrying the app's own tick and line."""
+    return (rrect(249, 28, 116, 244, 16, WHITE)
+            + f'<path d="M276 124l24 25 38-50" fill="none" stroke="{VIOLET}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>'
+            + f'<path d="M276 196h62" stroke="{ORANGE}" stroke-width="15" stroke-linecap="round"/>')
 
 
 def art_phone():
     """The assistant's cursor at work on a phone."""
-    return (f'<rect x="265.500" y="52.500" width="97" height="195" rx="18" fill="{WHITE}" stroke="{INK}" stroke-width="5"/>'
-            + rrect(280, 80, 68, 14, 7, "#bcd9ee") + rrect(280, 104, 46, 14, 7, "#bcd9ee") + rrect(280, 204, 68, 26, 13, COBALT)
-            + f'<path d="M306 140l37 15-16 6-7 16z" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    return (f'<rect x="251.5" y="30.5" width="111" height="239" rx="20" fill="{WHITE}" stroke="{INK}" stroke-width="5"/>'
+            + rrect(268, 58, 78, 15, 7.5, "#bcd9ee") + rrect(268, 84, 52, 15, 7.5, "#bcd9ee") + rrect(268, 222, 78, 28, 14, COBALT)
+            + f'<path d="M298 134l44 18-19 7-8 19z" fill="{INK}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>')
 
 
 # Motion only where it shows what the product does. Each plays on load, then rests on the finished drawing.
