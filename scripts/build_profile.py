@@ -5,11 +5,12 @@ Reads the app icons from the other repositories, which should sit side by side:
     pip install fonttools pillow
     python scripts/build_profile.py
 
+GitHub keeps each picture for five minutes, so a push takes that long to show.
+
 Lettering is Google Sans (SIL Open Font License 1.1) from nova-voice-assistant,
 drawn as outlines because README images cannot load fonts.
 """
 import base64
-import hashlib
 import io
 import math
 import random
@@ -189,14 +190,6 @@ def cover():
         save(f"cover-{mode}-phone.svg", 640, round(base + 78 + 132 + 23 + 62 + 22), label, words + body, css)
 
 
-def stamp():
-    """Put a fingerprint of each picture in its README link, so GitHub never shows a cached older one."""
-    def link(m):
-        return f"{m[1]}?v={hashlib.sha1((PROFILE / m[1]).read_bytes()).hexdigest()[:8]}"
-    page = PROFILE / "README.md"
-    page.write_text(re.sub(r"(\.github/assets/[\w-]+\.svg)(\?v=\w+)?", link, page.read_text("utf-8")), encoding="utf-8", newline="\n")
-
-
 # ---------------------------------------------------------------- tiles, drawn from each project
 # Every drawing runs from y = 28 to y = 272 and stops 28 short of the right edge.
 
@@ -316,4 +309,3 @@ def tiles():
 if __name__ == "__main__":
     cover()
     tiles()
-    stamp()
