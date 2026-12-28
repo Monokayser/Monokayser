@@ -1,7 +1,6 @@
-"""Draws the profile page: the cover, with every app icon in it, and the six project tiles.
+"""Draws the profile page: the cover, with every app icon in it, and the seven project tiles.
 
-The artwork uses each project's own data where there is some. Expects the
-repositories to sit side by side:
+Reads the app icons from the other repositories, which should sit side by side:
 
     pip install fonttools pillow
     python scripts/build_profile.py
@@ -10,12 +9,10 @@ Lettering is Google Sans (SIL Open Font License 1.1) from nova-voice-assistant,
 drawn as outlines because README images cannot load fonts.
 """
 import base64
-import csv
 import io
 import math
 import random
 import re
-from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
@@ -177,16 +174,6 @@ def rrect(x, y, w, h, r, fill):
     return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}"/>'
 
 
-def art_sales():
-    """Monthly sales in the app's demo data, the best month picked out."""
-    month = defaultdict(float)
-    with open(ROOT / "ai-ecommerce-analytics/data/sample/demo_ecommerce_sales.csv", encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
-            month[r["Order Date"][:7]] += float(r["Sales"])
-    v = [month[k] for k in sorted(month)][-12:]
-    return "".join(rrect(360 + i * 28, 300 - 236 * n / max(v), 20, 260, 3, YELLOW if n == max(v) else "#8b9bf5") for i, n in enumerate(v))
-
-
 def art_dieline():
     """A tuck-end carton laid flat: solid cuts, dashed folds."""
     x, y, a, b, h = 259, 122, 62, 32, 104
@@ -196,12 +183,6 @@ def art_dieline():
     fold = f"M{x} {y}V{y + h}M{x1} {y}V{y + h}M{x2} {y}V{y + h}M{x3} {y}V{y + h}M{x} {y}H{x1}M{x1} {y}H{x2}M{x3} {y}H{x4}M{x1} {y + h}H{x4}"
     return (f'<path d="{cut}" fill="#ffd9c7" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
             f'<path d="{fold}" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="7 5"/>')
-
-
-def art_voice():
-    n = 15
-    return "".join(rrect(229 + i * 15, 150 - h / 2, 8, h, 4, "#ffffff" if i == 7 else "#7fd6b8")
-                   for i, h in enumerate(18 + 150 * math.exp(-((i - 7) / 3.6) ** 2) * (.62 + .38 * math.cos(i * 2.2 - 15.4)) for i in range(n)))
 
 
 def art_melody():
@@ -219,60 +200,62 @@ def art_melody():
     return roll + f'<path d="{d}" fill="none" stroke="#e2432a" stroke-width="5" stroke-linecap="round"/>'
 
 
-def art_districts():
-    """All 64 districts, each circle sized by its number of institutes."""
-    with open(ROOT / "bangladesh-education-dashboard/data/processed/edu_institutes_cleaned.csv", encoding="utf-8-sig") as f:
-        counts = [n for _, n in Counter(r["DISTRICT"] for r in csv.DictReader(f)).most_common()]
-    placed = []
-    for n in counts:
-        r = math.sqrt(n / counts[0]) * 20
-        best = None
-        for step in range(4000):
-            a, q = step * .35, step * .055
-            x, y = q * 1.28 * math.cos(a), q * .95 * math.sin(a)
-            if all(math.hypot(x - px, y - py) >= r + pr + 2.5 for px, py, pr in placed):
-                best = (x, y, r)
-                break
-        placed.append(best)
-    return "".join(f'<circle cx="{524 + x:.1f}" cy="{150 + y:.1f}" r="{r:.1f}" fill="{"#c2185b" if i == 0 else INK}"/>' for i, (x, y, r) in enumerate(placed))
+def art_voice():
+    n = 27
+    level = lambda i: 16 + 176 * math.exp(-((i - 13) / 6.2) ** 2) * (.6 + .4 * math.cos((i - 13) * 1.9))
+    return "".join(rrect(371 + i * 11.88, 150 - level(i) / 2, 7, level(i), 3.5, YELLOW if i == 13 else "#8b9bf5") for i in range(n))
 
 
-def art_network():
-    """The project's own knowledge graph: 15 nodes, 21 links."""
-    at = dict(AI=(330, 118), CV=(362, 62), NLP=(396, 104), RS=(322, 176), HCI=(272, 146), DL=(436, 84), GNN=(406, 170), CF=(350, 236),
-              Python=(424, 232), PyTorch=(464, 150), NetworkX=(462, 206), EduTech=(262, 84), SmartMedia=(318, 40), Engage=(262, 36), Personalize=(276, 224))
-    with open(ROOT / "facebook-engagement-network-visualization/data/generated/domain_graph_edges.csv", encoding="utf-8") as f:
-        edges = [(r["source"], r["target"]) for r in csv.DictReader(f)]
-    at = {n: (284 + (x - 262) * .76, y + 14) for n, (x, y) in at.items()}
-    deg = Counter(n for e in edges for n in e)
-    d = "".join(f"M{at[a][0]:.0f} {at[a][1]}L{at[b][0]:.0f} {at[b][1]}" for a, b in edges)
-    return (f'<path d="{d}" stroke="#a87fd0" stroke-width="2.5"/>'
-            + "".join(f'<circle cx="{x:.0f}" cy="{y}" r="{4 + deg[n] * 2}" fill="{ORANGE if n == "RS" else "#ead9fa"}"/>' for n, (x, y) in at.items()))
+def art_answers():
+    """A question's results, the way Formly shows them."""
+    return "".join(rrect(247, 66 + i * 48, 200, 24, 12, "#2f8d71") + rrect(247, 66 + i * 48, w, 24, 12, YELLOW if i == 0 else "#a9e3cf")
+                   for i, w in enumerate((168, 120, 74, 44)))
 
 
-WIDE, NARROW = 720, 480
-TILES = [  # file, width, ground, lettering, name in two lines, what it does, artwork
-    ("ecommerce", WIDE, COBALT, WHITE, ("AI E-Commerce", "Analytics"), ("Ask sales data a question,", "get a checked chart"), art_sales),
-    ("dieline", NARROW, ORANGE, INK, ("Perspective", "Dieline"), ("Package photo", "to flat cut file"), art_dieline),
-    ("nova", NARROW, GREEN, WHITE, ("Nova",), ("Offline voice", "assistant in English", "and Bangla"), art_voice),
-    ("humscribe", WIDE, YELLOW, INK, ("HumScribe",), ("Hum a tune,", "get editable MIDI"), art_melody),
-    ("education", WIDE, PINK, INK, ("Bangladesh", "Education"), ("36,160 institutes", "in 64 districts"), art_districts),
-    ("network", NARROW, VIOLET, WHITE, ("Facebook", "Engagement"), ("7,050 posts,", "charted and linked"), art_network),
+def art_seats():
+    """An exam hall seen from above, two groups seated alternately."""
+    return "".join(rrect(245 + c * 32, 58 + r * 32, 24, 24, 6, INK if (r + c) % 2 else "#c2185b") for r in range(6) for c in range(4))
+
+
+def art_vote():
+    """The app's own tick and line, drawn large."""
+    return (f'<path d="M254 134l36 36 68-76" fill="none" stroke="{WHITE}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M254 214h104" stroke="{ORANGE}" stroke-width="20" stroke-linecap="round"/>')
+
+
+def art_phone():
+    """The assistant's cursor at work on a phone."""
+    return (f'<rect x="265.500" y="52.500" width="97" height="195" rx="18" fill="{WHITE}" stroke="{INK}" stroke-width="5"/>'
+            + rrect(280, 80, 68, 14, 7, "#bcd9ee") + rrect(280, 104, 46, 14, 7, "#bcd9ee") + rrect(280, 204, 68, 26, 13, COBALT)
+            + f'<path d="M306 140l37 15-16 6-7 16z" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+
+
+WIDE, NARROW, THIRD = 720, 480, 400
+SKY = "#9fd2f5"
+# file, ground, lettering, name in one or two lines, what it does, artwork
+ROWS = [
+    ((WIDE, "nova", COBALT, WHITE, ("Nova",), ("Offline voice assistant", "in English and Bangla"), art_voice),
+     (NARROW, "dieline", ORANGE, INK, ("Perspective", "Dieline"), ("Package photo", "to flat cut file"), art_dieline)),
+    ((NARROW, "formly", "#0d6b50", WHITE, ("Formly",), ("Forms in two", "languages, with", "charts and reports"), art_answers),
+     (WIDE, "humscribe", YELLOW, INK, ("HumScribe",), ("Hum a tune,", "get editable MIDI"), art_melody)),
+    ((THIRD, "mct-exam", PINK, INK, ("MCT Exam",), ("Exam routines,", "duties and seats"), art_seats),
+     (THIRD, "voting", VIOLET, WHITE, ("Voting", "System"), ("Classroom votes", "for video research"), art_vote),
+     (THIRD, "freedive", SKY, INK, ("Freedive",), ("Larry Wang\u2019s app,", "now on Android 11"), art_phone)),
 ]
 
 
 def tiles():
-    # The gaps are part of each picture, so the README can place tiles edge to edge at 60% and 40%.
+    # The gaps are part of each picture, so the README can place tiles edge to edge.
     gap = 10
-    for n, (name, full, ground, ink, title, line_, art) in enumerate(TILES):
+    for full, name, ground, ink, title, line_, art, n, count in ((*t, n, len(row)) for row in ROWS for n, t in enumerate(row)):
         k = .62 if full == WIDE else .5
-        w, shift = full - gap / 2, 0 if n % 2 == 0 else gap / 2
+        w, shift = full - gap * (count - 1) / count, gap * n / count
         big = "".join(BOLD.draw(s, 28, 62 + 42 * i, 40, ink, -.02) for i, s in enumerate(title))
         big += "".join(BODY.draw(s, 30, 300 - 32 - 27 * (len(line_) - 1 - i), 21, ink) for i, s in enumerate(line_))
         # On a page under 500 px the small line would be unreadable, so the name grows and the art steps back.
         size = min(70, 0.86 * w / max(BOLD.width(s, 1, -.02) for s in title))
         small = "".join(BOLD.draw(s, 28, 78 + size * 1.02 * i, size, ink, -.02) for i, s in enumerate(title))
-        body = (f'<g transform="translate({shift} 0)"><clipPath id="c"><rect width="{w}" height="300" rx="14"/></clipPath><g clip-path="url(#c)">{rrect(0, 0, w, 300, 0, ground)}'
+        body = (f'<g transform="translate({shift:.2f} 0)"><clipPath id="c"><rect width="{w:.2f}" height="300" rx="14"/></clipPath><g clip-path="url(#c)">{rrect(0, 0, w, 300, 0, ground)}'
                 f'<g class="a">{art()}</g><g class="l">{big}</g><g class="s">{small}</g></g></g>')
         save(f"tile-{name}.svg", full, 300 + gap, " ".join(title) + ": " + " ".join(line_), body,
              ".s{display:none}@media (max-width:%dpx){.s{display:block}.l{display:none}.a{transform:translate(%dpx,%.0fpx) scale(%.2f)}}" % (full / 2.4, (w - 8) * (1 - k), 300 * (1 - k), k))
