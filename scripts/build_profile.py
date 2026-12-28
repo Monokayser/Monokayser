@@ -225,7 +225,7 @@ def art_melody():
     far = [0]
     for a, b in zip(pts, pts[1:]):
         far.append(far[-1] + math.dist(a, b))
-    roll = "".join(rrect(x0 + s * step, y(p) - 12, d * step - 5, 24, 6, INK, f'class="note" style="animation-delay:{.5 + 2.6 * far[i + 1] / far[-1]:.2f}s" ')
+    roll = "".join(rrect(x0 + s * step, y(p) - 12, d * step - 5, 24, 6, INK, f'class="note" style="animation-delay:{1.9 + 2.4 * far[i + 1] / far[-1]:.2f}s" ')
                    for i, (s, p, d) in enumerate(notes))
     d = f"M{pts[0][0]:.0f} {pts[0][1]:.0f}"
     for (ax, ay), (bx, by) in zip(pts, pts[1:]):
@@ -238,12 +238,12 @@ def art_voice():
     n = 27
     level = lambda i: 16 + 228 * math.exp(-((i - 13) / 6.2) ** 2) * (.6 + .4 * math.cos((i - 13) * 1.9))
     return "".join(rrect(371 + i * 11.88, 150 - level(i) / 2, 7, level(i), 3.5, YELLOW if i == 13 else "#8b9bf5",
-                         f'class="bar" style="animation-delay:{.6 + abs(i - 13) * .05:.2f}s" ') for i in range(n))
+                         f'class="bar" style="animation-delay:{.5 + abs(i - 13) * .045:.2f}s" ') for i in range(n))
 
 
 def art_answers():
     """A question's results, the way Formly shows them."""
-    return "".join(rrect(247, 28 + i * 54, 200, 28, 14, "#2f8d71") + rrect(247, 28 + i * 54, w, 28, 14, YELLOW if i == 0 else "#a9e3cf")
+    return "".join(rrect(247, 28 + i * 54, 200, 28, 14, "#2f8d71") + rrect(247, 28 + i * 54, w, 28, 14, YELLOW if i == 0 else "#a9e3cf", f'class="fill" style="animation-delay:{1.5 + i * .11:.2f}s" ')
                    for i, w in enumerate((168, 132, 96, 66, 40)))
 
 
@@ -255,27 +255,31 @@ def art_seats():
 def art_vote():
     """A ballot carrying the app's own tick and line."""
     return (rrect(249, 28, 116, 244, 16, WHITE)
-            + f'<path d="M276 124l24 25 38-50" fill="none" stroke="{VIOLET}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>'
-            + f'<path d="M276 196h62" stroke="{ORANGE}" stroke-width="15" stroke-linecap="round"/>')
+            + f'<path class="tick" pathLength="1" d="M276 124l24 25 38-50" fill="none" stroke="{VIOLET}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>'
+            + f'<path class="line" pathLength="1" d="M276 196h62" stroke="{ORANGE}" stroke-width="15" stroke-linecap="round"/>')
 
 
 def art_phone():
     """The assistant's cursor at work on a phone."""
     return (f'<rect x="251.5" y="30.5" width="111" height="239" rx="20" fill="{WHITE}" stroke="{INK}" stroke-width="5"/>'
-            + rrect(268, 58, 78, 15, 7.5, "#bcd9ee") + rrect(268, 84, 52, 15, 7.5, "#bcd9ee") + rrect(268, 222, 78, 28, 14, COBALT)
-            + f'<path d="M298 134l44 18-19 7-8 19z" fill="{INK}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>')
+            + rrect(268, 58, 78, 15, 7.5, "#bcd9ee") + rrect(268, 84, 52, 15, 7.5, "#bcd9ee") + rrect(268, 222, 78, 28, 14, COBALT, 'class="btn" ')
+            + f'<path class="cur" d="M298 134l44 18-19 7-8 19z" fill="{INK}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>')
 
 
-# Motion only where it shows what the product does. Each plays on load, then rests on the finished drawing.
+# Motion only where it shows what the product does, played once down the page and then at rest.
+# Nothing starts empty: before its turn, each tile already shows its subject.
 MOTION = {
-    "nova": ".bar{transform-box:fill-box;transform-origin:center;animation:say 1.7s ease-in-out 3}"
-            "@keyframes say{20%{transform:scaleY(.4)}45%{transform:scaleY(1.12)}70%{transform:scaleY(.6)}}",
-    "humscribe": ".hum{animation:draw 2.6s linear .5s both}.note{transform-box:fill-box;transform-origin:center;animation:land .35s cubic-bezier(.16,1,.3,1) both}"
-                 "@keyframes land{from{opacity:0;transform:scale(.6)}}",
-    "dieline": ".cut{animation:draw 2s cubic-bezier(.4,0,.2,1) .4s both,fill .5s ease-out 2.2s both}.fold{animation:show .5s ease-out 2.5s both}"
-               "@keyframes fill{from{fill-opacity:0}}@keyframes show{from{opacity:0}}",
+    "nova": ".bar{transform-box:fill-box;transform-origin:center;animation:say 2.4s cubic-bezier(.45,0,.4,1) 2}"
+            "@keyframes say{18%{transform:scaleY(.45)}36%{transform:scaleY(1)}52%{transform:scaleY(.62)}72%{transform:scaleY(.94)}86%{transform:scaleY(.8)}}",
+    "dieline": ".cut{animation:draw 1.8s cubic-bezier(.5,0,.15,1) .9s both}.fold{animation:show .6s ease-out 2.5s both}@keyframes show{from{opacity:0}}",
+    "formly": ".fill{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.16,1,.3,1) both}@keyframes grow{from{transform:scaleX(.14)}}",
+    "humscribe": ".hum{animation:draw 2.4s linear 1.9s both}.note{transform-box:fill-box;transform-origin:center;animation:land .4s cubic-bezier(.16,1,.3,1) both}"
+                 "@keyframes land{from{opacity:.16;transform:scale(.86)}}",
+    "voting": ".tick{animation:draw .55s cubic-bezier(.3,0,.1,1) 3.3s both}.line{animation:draw .4s cubic-bezier(.16,1,.3,1) 3.75s both}",
+    "freedive": ".cur{animation:go 2.4s cubic-bezier(.6,0,.2,1) 3.9s}.btn{transform-box:fill-box;transform-origin:center;animation:tap 2.4s ease-out 3.9s}"
+                "@keyframes go{38%,56%{transform:translate(6px,86px)}}@keyframes tap{42%{transform:none}47%{transform:scale(.88)}56%{transform:none}}",
 }
-DRAW = "@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}"
+DRAW = "@keyframes draw{from{stroke-dasharray:1 2;stroke-dashoffset:1.02}to{stroke-dasharray:1 2;stroke-dashoffset:0}}"
 
 WIDE, NARROW, THIRD = 720, 480, 400
 SKY = "#9fd2f5"
